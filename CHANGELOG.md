@@ -4,7 +4,7 @@
 
 ### New Features
 
-- Added feature highlights with rich previews to showcase important feature updates.
+- Added feature highlights notification on start up, with rich previews to showcase important feature updates.
 - Added Automation (preview) for running automated tasks.
 - Added support for Microsoft Foundry and Azure OpenAI models in Copilot agent, including model setup and thinking-effort selection.
 - Expanded inline change review with Keep actions for local file changes and read-only comparisons for Cloud Sandbox history.
@@ -14,20 +14,18 @@
 
 ### UX Improvements
 
-- Simplified Copilot agent follow-ups: Enter to steer, Ctrl+Enter (Command+Enter on macOS) to queue.
 - Improved Copilot Fusion in inline chat with clearer model and token details and a more reliable model picker.
 - Improved Voice Dictation settings with a wider microphone picker and clearer device and language information.
 - Made completed thinking and subagent activity easier to navigate, opening from the start and remembering the scroll position.
-- Moved agent settings to a dedicated `Chat > Agent` page.
 - Reorganized settings page with dedicated sub-settings pages.
-- Made slash-command suggestions easier to scan with distinct icons for commands and skills.
 - Added a View release notes link to plugin update prompts so you can review changes before updating.
 - Added a org default label for default models set by the organization.
+- Made slash-command suggestions easier to scan with distinct icons for commands and skills, and command search now uses fuzzy matching.
 - Changed the "#" interaction to use the same type-to-filter behavior as "@" and "/" popups.
-- Changed command search to use fuzzy match.
 
 ### Bug Fixes
 
+- Fixed the Update action to show filtered GitHub Copilot plugin results without an extra keystroke.
 - Fixed saved chat history being unexpectedly deleted.
 - Fixed files deleted or moved by background agents disappearing from the changed files list.
 - Fixed adding and removing customizations and MCP servers in Remote Development.
@@ -38,6 +36,7 @@
 - Fixed Copilot agent links in Usage Tips opening the wrong environment or chat mode from Cloud Sandbox.
 - Fixed Cloud Sandbox conversations not showing an unread indicator when a reply completes after navigating away.
 - Fixed Copilot agent Undo restoring deleted files with the wrong filename casing on Windows.
+- Fixed large Copilot agent sessions getting stuck on "Resuming session..." and leaving other chats stuck on "Processing...".
 - Restored scrolling in the Copilot chat turn picker on IntelliJ IDEA 2026.3 so messages beyond the first ten are accessible.
 
 ### Changed
@@ -76,6 +75,7 @@
 
 ### UX Improvements
 
+- Simplified Copilot agent follow-ups: Enter to steer, Ctrl+Enter (Command+Enter on macOS) to queue.
 - Grouped bundled plugin contributions under Built-in in Customizations while keeping user-installed plugin contributions separate.
 - Hid installation paths from bundled plugin MCP list rows while preserving version information, diagnostics, and configuration access.
 - Added timestamps to Copilot agent prompts and responses.
