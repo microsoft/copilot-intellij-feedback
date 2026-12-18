@@ -1,5 +1,83 @@
 ## [Unreleased]
 
+## [1.23.0]
+
+### New Features
+
+- Added Continue in Chat to Inline Chat to hand off active conversations and unaccepted changes to the Copilot Chat panel. Preserved Inline Chat sessions in Chat history.
+- Expanded Automations (preview) with CRON trigger schedules and templates to help you create tasks, and added a Stop automation button in run details to cancel active runs.
+- Added support for enterprise managed permissions (`permissions.deny`, `permissions.ask`, and `permissions.allow`) in Copilot agent, enforcing mandatory permission rules.
+- Added default permission settings for new Claude Code and Codex sessions under Third-Party Agent Harnesses settings.
+- Added a Comment option to the Copilot agent tool approval panel to reject a request with feedback and a Copy Command option for easier command copying.
+- Added support for creating new chat sessions directly in a connected remote environment when permitted by remote host.
+- Added working set, inline diff, and undo support when creating and modifying files with the JetBrains built-in MCP tools.
+- Added a No proxy for list to the custom HTTP proxy settings in Settings → GitHub Copilot → Network so internal hosts such as MCP servers can bypass the configured proxy.
+- Added a Load Copilot Sessions action under Tools → GitHub Copilot (and the IDE's Find Action) to import previously missing Copilot sessions into the current project's chat history.
+- Added MCP elicitation support to Copilot agent: when an MCP server asks for input during a tool call, the request appears in the conversation as a form or as a link to open in the browser, that can be submitted, cancelled, or declined.
+- Locked enable/disable toggles and hid uninstall actions for organization-required plugins in the Customizations Plugins panel and Browser Use settings. Displaying a Required badge, policy tooltip, and warning notification if a disable or uninstall request is rejected by the policy.
+
+### UX Improvements
+
+- Moved Autopilot from the permissions picker to the Copilot agent mode picker. Updated permission labels and descriptions for Manual Approvals and Allow All in the chat picker and Settings.
+- Unified Cloud Sandbox (preview) and Remote Environment (preview) connection failure banners above the chat input box with an inline Try again action to reconnect Remote Environment sessions in place without dropping the active conversation.
+- Improved the Chat Question card with multi-line custom answer input, arrow-key navigation between choices and custom input while preserving typed drafts, and keyboard shortcuts (Shift+Enter for a new line, Enter or Cmd+Enter / Ctrl+Enter to submit, Esc to skip).
+- Added per-request GitHub Request ID display, search, and copy support in Agent Debug Logs for Copilot model turns and session errors.
+- Refined the Inline Chat layout with more compact spacing and limited its history labels to the five most recent questions.
+- Added a feedback notification with quick ratings and a survey link when turning off Copilot Fusion or switching tiers in Copilot agent.
+
+### Bug Fixes
+
+- Fixed slow streaming responses in Remote Environment and Cloud Sandbox chat sessions.
+- Displayed turn error details in Cloud Sandbox and remote agent conversations when a turn fails instead of showing only a generic "An error occurred" status.
+- Synced the Copilot chat model picker with runtime model changes made from remote clients (such as GitHub Copilot Desktop or Mobile) in shared sessions, both live and after history replay, without altering the default model for new local sessions.
+- Made the Remote toggle in the Copilot agent chat footer usable from the keyboard: it now shows a focus ring when reached with Tab, toggles with Space (including over Remote Desktop), and keeps focus after toggling.
+- Fixed cached working-set inline diffs failing to fall back to the built-in two-pane diff viewer when refreshed file contents conflict with local editor changes.
+- Fixed reopening a working-set file whose inline diff fell back to the built-in comparison not focusing the existing diff tab.
+- Fixed Cloud Sandbox working-set diffs failing to open with an error when the host reports incomplete snapshot references.
+- Fixed Copilot agent inline change review unexpectedly falling back to Classic Diff after repeated edits to the same file or for subagent edits in Workspace sessions.
+- Fixed Copilot agent inline change review falling back to Classic Diff when reopening an edited file while the session is idle.
+- Fixed Copilot Ensemble sessions and templates failing with the `tierUnavailable` errors by migrating them to Copilot Fusion.
+- Fixed Copilot sessions showing a missing-history prompt instead of the correct Fusion or Auto tier selection error.
+- Fixed Copilot Fusion tier labels missing or falling back to underlying model names in Copilot agent response footers for slash commands and interrupted responses.
+- Fixed the Context Window popup in Copilot agent chat under-reporting total tokens and omitting the "Reserved for response" bar when using Copilot Fusion or Auto by including the routed model's output token reservation.
+- Fixed clicking Manage Models in the model picker occasionally failing to open the Language Models dialog until restarting the IDE.
+- Fixed Microsoft Foundry and Azure OpenAI setup dialogs showing premature Deployment URL or Endpoint validation errors before editing, and clarified the name field label as Group Name.
+- Fixed Automations run history and run details not displaying a warning message for cancelled, interrupted, or failed runs.
+- Fixed Automation (preview) conversations showing `+0 -0` diff counts on `Read` and other non-edit tool results.
+- Fixed missing project paths for closed projects in the Edit automation dialog.
+- Fixed returning to the Automations tab from Chat placing focus on the Back button.
+- Fixed Tab key navigation in the New/Edit Automation dialog so the Agent selector and Create/Save button can be reached with the keyboard.
+- Made Automation tool call details (List Automations, Save Automation, and Run Automation) expandable and foldable in Copilot agent chat.
+- Made Vote Memory tool call details expandable and foldable in Copilot agent chat.
+- Fixed expand/collapse chevrons disappearing on worktree decision, question, to-do, and plan-review cards when the pointer is not hovering over them.
+- Fixed Shift+Enter not inserting a new line in Copilot Chat and Inline Chat when the active keymap overrides or unmaps Start New Line.
+- Restored keyboard Tab navigation to the Add Context, Send, and Stop buttons in Copilot Chat and Inline Chat, and fixed chat action buttons retaining stale focus rings or hover backgrounds after clicks.
+- Fixed IDE errors when pressing Enter in the Copilot agent chat composer opens a confirmation dialog.
+- Fixed the Copilot agent and inline chat inputs collapsing to an unusable strip after pressing the Find or Replace shortcut.
+- Fixed typed text and the text caret becoming hard to read in the Chat and Inline Chat inputs when the IDE theme and editor color scheme use opposite light/dark modes.
+- Fixed attached files and folders with non-ASCII names (such as Chinese or Japanese characters) not appearing on sent Copilot agent messages on macOS and Linux.
+- Fixed Copilot Chat showing a selection preview with a nonworking Pin button for the Policy Diagnostics report.
+- Fixed a steering message sent from the IDE staying stuck when the running turn could not switch to the selected model; it is now queued and sent after that turn.
+- Fixed re-editing a chat message showing a later-selected model instead of the original turn's model.
+- Fixed an IDE disposal error when closing or submitting message re-edit in Copilot agent chat.
+- Fixed deleting a user message in Local agent chat sessions so the deleted turn is also removed from the language server's conversation history instead of being remembered in subsequent replies.
+- Fixed Copilot Chat session history not updating when toggling agent providers or clicking Refresh.
+- Fixed unread Copilot, Claude, and Codex agent chat sessions appearing as read after restarting the IDE.
+- Fixed Copilot agent slash-command suggestions flashing and resetting scroll position after creating or editing a Skill.
+- Fixed Reveal in Finder / Show in Explorer and Copy Path actions not working for plugin-contributed hooks, such as built-in Browser Use hooks, in Customizations.
+- Fixed a crash when opening dropdown and popup menus, such as the Copilot agent approval menu, on JetBrains IDEs 2025.3.0 through 2025.3.2.
+- Fixed an IDE read-lock exception when completion popups, such as in the built-in terminal, change or close.
+- Fixed Windows Copilot terminal environment and Python virtual environment initialization scripts failing under PowerShell ConstrainedLanguage mode.
+- Fixed Copilot shell commands failing to activate the project Python virtual environment in IntelliJ IDEA when using the Python Community Edition or Python plugins.
+- Fixed the Copilot agent IDE debugger (preview) reporting "No console output is available yet" for JUnit, wrapped, and Gradle test run configurations.
+- Fixed dismissing the Copilot Chat plugin update banner suppressing notifications for newer plugin versions discovered before the banner refreshes.
+
+### Changed
+
+- Made "Assisted Approvals" generally available for Copilot agent sessions.
+- Changed shared Remote Access sessions to stay available after IDE restarts without reopening at startup, resuming on demand when another device opens them.
+- Hid the Local chat input when an organization requires the local sandbox, while keeping past conversations readable.
+
 ## [1.22.0]
 
 ### New Features
