@@ -2,15 +2,15 @@
 
 ## [1.23.1]
 
-### New Feature s
+### New Features
 
-- Let other Copilot clients start new sess ions on this computer through Remote Access.  The new Allow creating new sessions option in  settings under Enable Remote Access is on by  default, and remotely created sessions appea r in the session list as shared sessions once  their first message arrives.
-- Added automat ic installation and recovery for organization -required plugins when they are missing or re moved.
+- Let other Copilot clients start new sessions on this computer through Remote Access. The new Allow creating new sessions option in settings under Enable Remote Access is on by default, and remotely created sessions appear in the session list as shared sessions once their first message arrives.
+- Added automatic installation and recovery for organization-required plugins when they are missing or removed.
 
 ### Bug Fixes
 
-- Re-enabled Remote Ac cess and fixed shared sessions failing to ope n from remote clients or run commands on Wind ows.
-- Fixed error reports not respecting the  Send usage telemetry setting when turned off , and redacted local file paths and repositor y names from diagnostic reports.
+- Re-enabled Remote Access and fixed shared sessions failing to open from remote clients or run commands on Windows.
+- Fixed error reports not respecting the Send usage telemetry setting when turned off, and redacted local file paths and repository names from diagnostic reports.
 
 ## [1.23.0]
 
